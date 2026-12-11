@@ -27,15 +27,21 @@ small,.mute{color:var(--mute)}
 
 <style>
 header{padding:28px 0 22px}
-header h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+header h1{font-size:clamp(32px,5.5vw,52px);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.himg{width:100%;height:auto;max-height:460px;object-fit:cover;object-position:50% 20%;border-radius:24px;box-shadow:0 12px 40px rgba(13,27,32,.15);animation:hin .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:20px}.himg{order:-1;max-height:340px}}
 header p{margin:8px 0 0;max-width:62ch;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
 </style>
-<header class="wrap">
+<header class="wrap hero"><div class="htxt">
   <h1>เลือกพูลวิลล่า ทริปสัตหีบ</h1>
   <p>รวม 4 ที่พักที่ส่งมา ดูรูป เทียบราคา แล้วกดโหวตได้คนละ 1 เสียง เปลี่ยนใจได้ตลอด</p>
   <div class="chips"><span class="chip">สัตหีบ ชลบุรี ทั้ง 4 ที่</span><span class="chip">เช็คอิน 14:00 · เช็คเอาท์ 11:00</span><span class="chip">ข้อมูลจากเพจ Facebook ของที่พัก</span></div>
+</div>
+  <img class="himg" src="img/hero.jpg" alt="ผู้จัดทริป" width="900" height="894">
 </header>
 
 <style>
