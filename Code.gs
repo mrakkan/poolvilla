@@ -1,6 +1,6 @@
-// วางโค้ดนี้ใน Google Sheet > ส่วนขยาย > Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Who has access: Anyone)
+// Apps Script (script.google.com) แล้ว Deploy เป็น Web app (Execute as: Me, Who has access: Anyone)
 const SHEET = 'votes';
-function sh_() { const ss = SpreadsheetApp.getActiveSpreadsheet(); return ss.getSheetByName(SHEET) || ss.insertSheet(SHEET); }
+function sh_() { const ss = SpreadsheetApp.openById('1_F6poQFJDxFRJOg0cvlZOHK76Er_nNyzNw1N9i4sufw'); return ss.getSheetByName(SHEET) || ss.insertSheet(SHEET); }
 function all_() { const o = {}; sh_().getDataRange().getValues().forEach(r => { if (r[0]) o[r[0]] = r[1]; }); return o; }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function doGet() { return out_({ votes: all_() }); }
