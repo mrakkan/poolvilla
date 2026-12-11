@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เลือกพูลวิลล่า สัตหีบ</title>
+<meta name="claude:search" content="หน้าเปรียบเทียบพูลวิลล่า 4 แห่งในสัตหีบ ชลบุรี พร้อมรูป ราคา จำนวนห้อง และสิ่งอำนวยความสะดวก มีตัวคำนวณค่าที่พักต่อคนและปุ่มให้เพื่อนในทริปโหวตเลือกที่พัก ดีไซน์เรียบ พื้นขาว ใช้งานง่ายบนมือถือ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1416);--card:light-dark(#ffffff,#161d20);--soft:light-dark(#f2f6f7,#1d262a);--line:light-dark(#dfe5e7,#2b363b);--ink:light-dark(#0d1b20,#eef3f4);--mute:light-dark(#56656b,#9fb0b6);--acc:light-dark(#0069b4,#5fb4ff);--accink:light-dark(#ffffff,#06121d);--hot:light-dark(#e0245e,#ff6b93);--good:light-dark(#0a7a45,#4fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+section{padding:28px 0;border-top:1px solid var(--line)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+small,.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 22px}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+header p{margin:8px 0 0;max-width:62ch;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+</style>
+<header class="wrap">
+  <h1>เลือกพูลวิลล่า ทริปสัตหีบ</h1>
+  <p>รวม 4 ที่พักที่ส่งมา ดูรูป เทียบราคา แล้วกดโหวตได้คนละ 1 เสียง เปลี่ยนใจได้ตลอด</p>
+  <div class="chips"><span class="chip">สัตหีบ ชลบุรี ทั้ง 4 ที่</span><span class="chip">เช็คอิน 14:00 · เช็คเอาท์ 11:00</span><span class="chip">ข้อมูลจากเพจ Facebook ของที่พัก</span></div>
+</header>
+
+<style>
+#vote h2,#calc h2,#list h2,#table h2{font-size:24px;margin-bottom:6px}
+.res{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 44px;gap:12px;align-items:center}
+.bar{height:30px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:8px;transition:width .4s}
+.row.lead .bar i{background:var(--hot)}
+.row b{font-size:20px;text-align:end}
+.who{grid-column:2/4;font-size:14px;color:var(--mute);margin-top:-6px}
+.me{display:grid;gap:4px;margin-top:16px;font-size:14px;color:var(--mute);max-width:320px}.me input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;color:var(--ink)}
+.status{margin-top:12px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 40px}.row .bar{grid-column:1/3;grid-row:2}.who{grid-column:1/3;margin-top:-4px}}
+</style>
+<section id="vote"><div class="wrap">
+  <h2>ผลโหวตตอนนี้</h2>
+  <div class="mute" id="voteSub">กำลังโหลดผลโหวต…</div>
+  <div class="res" id="res"></div>
+  <label class="me">ชื่อของคุณ (ใช้ตอนโหวต)<input id="myname" maxlength="40" autocomplete="nickname" placeholder="เช่น แม็ก"></label>
+  <div class="status" id="vstatus">โหวตได้คนละ 1 เสียงต่อชื่อ ทุกคนเห็นว่าใครโหวตที่ไหน</div>
+</div></section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:12px;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ctl select,.ctl input[type=number]{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;min-width:150px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;height:44px;background:var(--card)}
+.step button{width:44px;height:42px;border:0;background:none;font-size:22px}
+.step input{width:56px;border:0!important;text-align:center;min-width:0!important;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none}
+.chk{display:flex!important;align-items:center;gap:8px;height:44px;color:var(--ink)!important;font-size:16px!important}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+</style>
+<section id="calc"><div class="wrap">
+  <h2>คำนวณค่าที่พักของกลุ่มเรา</h2>
+  <div class="mute">ปรับตรงนี้ แล้วราคารวมและหารต่อคนในทุกการ์ดจะเปลี่ยนตาม</div>
+  <div class="ctl">
+    <label>วันเช็คอิน
+      <select id="day"><option value="0">อาทิตย์</option><option value="1">จันทร์</option><option value="2">อังคาร</option><option value="3">พุธ</option><option value="4">พฤหัสบดี</option><option value="5" selected>ศุกร์</option><option value="6">เสาร์</option></select>
+    </label>
+    <label>จำนวนคืน
+      <select id="nights"><option>1</option><option selected>2</option><option>3</option></select>
+    </label>
+    <label>จำนวนคน
+      <div class="step"><button type="button" id="minus" aria-label="ลดจำนวนคน">−</button><input type="number" id="ppl" value="12" min="1" max="30" inputmode="numeric"><button type="button" id="plus" aria-label="เพิ่มจำนวนคน">+</button></div>
+    </label>
+    <label class="chk"><input type="checkbox" id="hol"> ตรงกับวันหยุดยาว / นักขัตฤกษ์</label>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.card.mine{border:2px solid var(--hot)}
+.gal{position:relative}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;display:block}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0d1b20;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.nav.p{left:10px}.nav.n{right:10px}
+.cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px}
+.num{position:absolute;left:10px;top:10px;background:var(--acc);color:var(--accink);font-weight:700;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.body{padding:18px 18px 20px;display:grid;gap:14px;flex:1}
+.body h3{font-size:24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--mute)}
+.facts b{display:block;font-size:20px;color:var(--ink)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.price .tot{font-size:28px;font-weight:700}
+.price .pp{font-size:18px;font-weight:600;color:var(--acc)}
+.price .det{flex-basis:100%;font-size:14px;color:var(--mute)}
+.price .warn{flex-basis:100%;font-size:14px;color:var(--hot)}
+.price.best{border-color:var(--good)}
+.price .tag{background:var(--good);color:#fff;font-size:13px;border-radius:999px;padding:1px 10px}
+.am{display:flex;flex-wrap:wrap;gap:6px}
+.am span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.contact{font-size:15px;display:grid;gap:2px}
+.contact a{color:var(--acc)}
+.vbtn{height:52px;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font-weight:700;font-size:17px;margin-top:auto}
+.vbtn.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.vbtn:disabled{opacity:.5;cursor:not-allowed}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<section id="list"><div class="wrap">
+  <h2>ที่พักทั้ง 4 แห่ง</h2>
+  <div class="mute">ปัดรูปหรือกดลูกศรเพื่อดูห้องนอน สระ และส่วนกลาง</div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+thead th{position:sticky;top:0;background:var(--bg);font-size:15px}
+tbody th{font-weight:500;color:var(--mute);width:170px}
+td.min{color:var(--good);font-weight:700}
+tr.grp th{padding-top:18px;color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink)}
+.yes{color:var(--good);font-weight:600}.no{color:var(--mute)}
+</style>
+<section id="table"><div class="wrap">
+  <h2>ตารางเทียบแบบเต็ม</h2>
+  <div class="mute">ราคาต่อคืนต่อหลัง ตัวเลขสีเขียวคือถูกที่สุดในแถวนั้น · *คุณตาคิดวันอาทิตย์เป็นราคาศุกร์</div>
+  <div class="scroll" style="margin-top:12px"><table id="tbl"></table></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mute)}
+footer ul{margin:6px 0 0;padding-left:20px}
+</style>
+<footer><div class="wrap">
+  <b style="color:var(--ink)">ก่อนโอนมัดจำ</b>
+  <ul>
+    <li>ราคาและรายละเอียดคัดมาจากโพสต์ในเพจ Facebook ของแต่ละที่ (ดูเมื่อ 11 ธ.ค. 2026) ควรทักไปเช็ควันว่างและราคาล่าสุดอีกครั้ง</li>
+    <li>โพสต์ราคาของ Grace House (ธ.ค. 2024) และ The Best House (ก.ค. 2024) ค่อนข้างเก่า ราคาอาจเปลี่ยนแล้ว</li>
+    <li>ตัวคำนวณคิดค่าคนเกินทุกคืน และไม่ได้รวมเงินประกัน/มัดจำที่ได้คืน</li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const V=[
+ {id:"v1",name:"T.RADA Pool Villa",area:"พลูตาหลวง สัตหีบ",img:["v1-1","v1-2","v1-3","v1-4","v1-5","v1-6"],bed:3,bath:3,cap:12,
+  p:{wk:4900,sun:4900,fri:5900,sat:6900,hol:6900,ny:7900},wkLbl:"อา–พฤ",
+  extra:200,maxExtra:null,extraNote:"คนเกินคนละ 200 (ไม่มีที่นอนเสริม มีผ้าห่มให้)",
+  pool:"สระ 3×6 ม. + สไลเดอร์ยาว 12 ม. สูง 3.8 ม.",slide:"12 ม.",karaoke:true,pooltable:false,wifi:null,tv:"Smart TV 75 นิ้ว",
+  am:["สระส่วนตัว","สไลเดอร์ 12 ม.","คาราโอเกะ","Smart TV 75\"","เตาปิ้งย่าง","ครัวพร้อมอุปกรณ์","แอร์ทุกห้อง","ที่จอดรถกว้าง"],
+  free:"ถ่าน 1 ถุง, น้ำดื่ม 1 แพ็ค, น้ำแข็ง 1 ถุงใหญ่, กาแฟ/โอวัลติน",
+  beds:"เตียง 5 ฟุต 6 เตียง (ห้องละ 2 เตียง) แอร์ 5 เครื่อง น้ำอุ่น 2 จุด",
+  deposit:"ประกันบ้าน 2,000 คืนเต็มถ้าไม่มีของเสียหาย",
+  rules:["งดเสียงดังนอกบ้านหลัง 22:00 (ในห้องนั่งเล่นปิดประตูได้)","ห้ามสูบบุหรี่ในบ้านและรอบสระ","ห้ามสัตว์เลี้ยง","ไม่ล้างจานคิด 300–500","ที่นอนเปื้อนหนักปรับ 2,500","เพื่อนมานั่งกินไม่ค้าง คิดเพิ่ม 100–200/คน"],
+  tel:"062-659-2324",line:"https://line.me/ti/p/62_f5vdtQr",fb:"https://www.facebook.com/profile.php?id=61557074183518",map:"https://maps.app.goo.gl/B1CQM7eMA2SSdF2y9",
+  rating:"แนะนำ 100% (27 รีวิว)",post:"พ.ย. 2026"},
+ {id:"v2",name:"Khun Ta Pool Villa (คุณตา)",area:"พลูตาหลวง 28 ใกล้ถนน 331",img:["v2-1","v2-2","v2-3","v2-4","v2-5"],bed:3,bath:3,cap:12,
+  p:{wk:6900,sun:7900,fri:7900,sat:9900,hol:9900,ny:11900},wkLbl:"จ–พฤ",
+  extra:400,maxExtra:5,extraNote:"เสริมได้ 3–5 คน คนละ 400 · เด็กต่ำกว่า 8 ขวบฟรี 3 คน",
+  pool:"สระส่วนตัวระบบเกลือ",slide:null,karaoke:true,pooltable:false,wifi:null,tv:"TV 65 นิ้ว + ลำโพง JBL",
+  am:["สระระบบเกลือ","คาราโอเกะ","TV 65\" + JBL","หม้ออบลมร้อน","ครัวพร้อมอุปกรณ์","เตาปิ้งย่าง","น้ำอุ่นทุกห้อง","ไดร์เป่าผม","ที่จอดในบ้าน/นอกบ้าน"],
+  free:"ถ่าน 1 ถุง, น้ำดื่ม 1 แพ็ค, น้ำแข็งหลอด 1 ถุงใหญ่, กาแฟ/ไมโล",
+  beds:"3 ห้องนอน 3 ห้องน้ำ ห้องโถงใหญ่ บ้านสร้างใหม่ · มี 2 หลังติดกัน จองคู่พักได้ 24–30 คน",
+  deposit:"ไม่ได้ระบุในโพสต์ (วิดีโอคอลดูบ้านก่อนโอนได้)",
+  rules:["งดเสียงดังนอกบ้านหลัง 22:00","จองตรงกับเจ้าของบ้าน","จ–พฤ มีราคา 4,900 สำหรับ 6 คน"],
+  tel:"086-305-5032",line:null,lineId:"namwhan0525",fb:"https://www.facebook.com/profile.php?id=61569702808270",map:"https://maps.app.goo.gl/9EBkS3PzXX2WR9YQ8",
+  rating:"แนะนำ 100% (18 รีวิว)",post:"ธ.ค. 2026"},
+ {id:"v3",name:"Grace House Pool Villa",area:"ต.สัตหีบ ใกล้หาดทรายแก้ว",img:["v3-1","v3-2","v3-3","v3-4","v3-5"],bed:3,bath:3,cap:10,
+  p:{wk:4900,sun:4900,fri:6900,sat:7900,hol:8900,ny:8900},wkLbl:"อา–พฤ",
+  extra:300,maxExtra:5,extraNote:"เสริมได้ 5 คน คนละ 300",
+  pool:"สระ 4×6 ม. ลึก 1.30 ม. + สระเด็ก 60 ซม. + สไลเดอร์ 4 ม.",slide:"4 ม.",karaoke:true,pooltable:true,wifi:true,tv:"Smart TV",
+  am:["ทุกห้องติดสระ","สระเด็ก","สไลเดอร์ 4 ม.","โต๊ะพูล","คาราโอเกะ + ไฟเธค","เน็ตความเร็วสูง","ครัวพร้อมอุปกรณ์","เตาปิ้งย่าง","จอดในบ้าน 3 คัน","รปภ. กลางคืน"],
+  free:"ไม่ได้ระบุ",
+  beds:"ห้อง 1: เตียง 6 ฟุต ×2 (+เตียงเด็ก) · ห้อง 2: 6 ฟุต ×2 · ห้อง 3: 6 ฟุต ×1",
+  deposit:"ไม่ได้ระบุในโพสต์",
+  rules:["ราคาสำหรับ 10 คน","รปภ. ดูแล 18:00–06:00","เจ้าของมี 2 หลัง (Grace 1 / Grace 2) ถามให้ชัดว่าได้หลังไหน"],
+  tel:"089-763-9905",line:null,fb:"https://www.facebook.com/profile.php?id=61570840383385",map:"https://maps.app.goo.gl/rCWnUXvHYdwT45Y77",
+  rating:"แนะนำ 100% (8 รีวิว)",post:"ธ.ค. 2024",old:true},
+ {id:"v4",name:"The Best House Pool Villa",area:"ห้วยระกำ สัตหีบ",img:["v4-1","v4-2","v4-3","v4-4"],bed:4,bath:3,cap:12,
+  p:{wk:5900,sun:5900,fri:6900,sat:7900,hol:8900,ny:9900},wkLbl:"อา–พฤ",
+  extra:300,maxExtra:null,extraNote:"คนเกินคนละ 300 มีที่นอนเสริม · เด็กไม่เกิน 7 ขวบฟรี 3 คน",
+  pool:"สระระบบเกลือ + ระบบสปา + สไลเดอร์ 14 ม.",slide:"14 ม.",karaoke:true,pooltable:true,wifi:true,tv:"Smart TV + Netflix",
+  am:["4 ห้องนอน","สไลเดอร์ 14 ม.","สระเกลือ + สปา","โต๊ะพูล","แอร์ฮอกกี้","คาราโอเกะ JBL","Wi-Fi ฟรี","Netflix","เตาปิ้งย่าง","มีเรือพาดำน้ำ ลด 10%"],
+  free:"ถ่าน, น้ำแข็ง, น้ำดื่ม, กาแฟ (บางโพสต์ระบุอย่างละ 2)",
+  beds:"4 ห้องนอน 3 ห้องน้ำ มีเตียงสองชั้น แอร์ทั้งหลัง",
+  deposit:"มัดจำ 3,000/คืน ใช้เป็นประกันด้วย คืนหลังตรวจบ้าน · ยกเลิกไม่คืนมัดจำ เลื่อนได้ 1 ครั้ง (แจ้งก่อน 5–7 วัน)",
+  rules:["เช็คเอาท์เกิน 11:30 คิดชั่วโมงละ 1,000","สูบบุหรี่ในบ้านปรับ 2,000","ห้ามกินในห้องนอน","ผ้าเช็ดตัวเปื้อน/เสียหายคิด 500","ไม่ล้างจานจ้างแม่บ้าน 300–500"],
+  tel:"080-936-2626",line:"https://line.me/ti/p/adUJXXDAUv",fb:"https://www.facebook.com/profile.php?id=100075780082978",map:null,
+  rating:"แนะนำ 100% (37 รีวิว)",post:"ก.ค. 2024",old:true}
+];
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString("th-TH");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dayKey=(v,d,hol)=>hol?"hol":d===5?"fri":d===6?"sat":d===0?"sun":"wk";
+const DN=["อา","จ","อ","พ","พฤ","ศ","ส"];
+
+function calc(v){
+  const d0=+$("#day").value,n=+$("#nights").value,hol=$("#hol").checked,ppl=Math.max(1,+$("#ppl").value||1);
+  let room=0;const parts=[];
+  for(let i=0;i<n;i++){const d=(d0+i)%7,k=dayKey(v,d,hol);room+=v.p[k];parts.push((hol?"หยุด":DN[d])+" "+fmt(v.p[k]));}
+  const over=Math.max(0,ppl-v.cap),ex=over*v.extra*n,tot=room+ex;
+  const warn=v.maxExtra!=null&&over>v.maxExtra?`เกินความจุ: รับได้สูงสุด ${v.cap+v.maxExtra} คน`:"";
+  return {tot,pp:Math.ceil(tot/ppl),parts,over,ex,warn,ppl,n};
+}
+
+let myVote=null,canVote=false;
+function cardHTML(v,i){
+  return `<article class="card" id="c-${v.id}">
+  <div class="gal"><div class="strip" tabindex="0" aria-label="รูป ${esc(v.name)}">${v.img.map((f,j)=>`<img src="img/${f}.jpg" alt="${esc(v.name)} รูปที่ ${j+1}" loading="${i<2&&j<1?"eager":"lazy"}">`).join("")}</div>
+   <span class="num">${i+1}</span><button class="nav p" type="button" aria-label="รูปก่อนหน้า">‹</button><button class="nav n" type="button" aria-label="รูปถัดไป">›</button><span class="cnt">1/${v.img.length}</span></div>
+  <div class="body">
+   <div><h3>${esc(v.name)}</h3><div class="mute">${esc(v.area)} · ${esc(v.rating)}</div></div>
+   <div class="facts"><div><b>${v.bed}</b>ห้องนอน</div><div><b>${v.bath}</b>ห้องน้ำ</div><div><b>${v.cap}</b>คน (ราคาเหมา)</div></div>
+   <div class="price" data-p></div>
+   <div class="am">${v.am.map(a=>`<span>${esc(a)}</span>`).join("")}</div>
+   <details><summary>รายละเอียดห้อง / ของฟรี / กฎบ้าน</summary><ul>
+    <li><b>ห้องนอน:</b> ${esc(v.beds)}</li><li><b>สระ:</b> ${esc(v.pool)}</li><li><b>ของฟรี:</b> ${esc(v.free)}</li>
+    <li><b>คนเกิน:</b> ${esc(v.extraNote)}</li><li><b>มัดจำ:</b> ${esc(v.deposit)}</li>${v.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></details>
+   <div class="contact"><span>โทร <b>${esc(v.tel)}</b>${v.lineId?` · LINE ID <b>${esc(v.lineId)}</b>`:""}</span>
+    <span><a href="${v.fb}">เพจ Facebook</a>${v.line?` · <a href="${v.line}">LINE</a>`:""}${v.map?` · <a href="${v.map}">แผนที่</a>`:""}</span>
+    <span class="note">ราคาจากโพสต์ ${esc(v.post)}${v.old?" (โพสต์เก่า ควรเช็คราคาอีกครั้ง)":""}</span></div>
+   <button class="vbtn" type="button" data-vote="${v.id}" disabled>โหวตที่นี่</button>
+  </div></article>`;
+}
+$("#cards").innerHTML=V.map(cardHTML).join("");
+
+document.querySelectorAll(".gal").forEach(g=>{
+  const s=g.querySelector(".strip"),c=g.querySelector(".cnt"),tot=s.children.length;
+  const go=d=>{const i=Math.round(s.scrollLeft/s.clientWidth)+d;s.scrollTo({left:Math.max(0,Math.min(tot-1,i))*s.clientWidth,behavior:"smooth"});};
+  g.querySelector(".p").onclick=()=>go(-1);g.querySelector(".n").onclick=()=>go(1);
+  s.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
+  s.addEventListener("scroll",()=>{c.textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+"/"+tot;},{passive:true});
+});
+
+function renderPrices(){
+  const r=V.map(calc),best=Math.min(...r.map(x=>x.warn?Infinity:x.tot));
+  V.forEach((v,i)=>{const x=r[i],el=document.querySelector(`#c-${v.id} [data-p]`);
+    el.className="price"+(x.tot===best&&!x.warn?" best":"");
+    el.innerHTML=`<span class="tot">฿${fmt(x.tot)}</span><span class="pp">≈ ฿${fmt(x.pp)} / คน</span>${x.tot===best&&!x.warn?'<span class="tag">ถูกสุดสำหรับกลุ่มนี้</span>':""}
+     <span class="det">${x.n} คืน: ${x.parts.join(" + ")}${x.over?` + คนเกิน ${x.over} คน ฿${fmt(x.ex)}`:""} · หาร ${x.ppl} คน</span>${x.warn?`<span class="warn">${x.warn}</span>`:""}`;});
+}
+["#day","#nights","#hol","#ppl"].forEach(s=>$(s).addEventListener("input",renderPrices));
+const setP=d=>{const e=$("#ppl");e.value=Math.max(1,Math.min(30,(+e.value||0)+d));renderPrices();};
+$("#minus").onclick=()=>setP(-1);$("#plus").onclick=()=>setP(1);
+renderPrices();
+
+function renderTable(){
+  const yn=b=>b===true?'<span class="yes">มี</span>':b===false?'<span class="no">ไม่ได้ระบุ</span>':'<span class="no">ไม่ได้ระบุ</span>';
+  const pr=k=>{const m=Math.min(...V.map(v=>v.p[k]));return V.map(v=>`<td class="${v.p[k]===m?"min":""}">${fmt(v.p[k])}</td>`).join("");};
+  const R=(h,cells)=>`<tr><th>${h}</th>${cells}</tr>`,T=f=>V.map(v=>`<td>${f(v)}</td>`).join(""),G=t=>`<tr class="grp"><th colspan="5">${t}</th></tr>`;
+  $("#tbl").innerHTML=`<thead><tr><th></th>${V.map((v,i)=>`<th>${i+1}. ${esc(v.name)}</th>`).join("")}</tr></thead><tbody>
+   ${G("ตัวบ้าน")}${R("ห้องนอน / ห้องน้ำ",T(v=>v.bed+" / "+v.bath))}${R("ราคาเหมาสำหรับ",T(v=>v.cap+" คน"))}${R("คนเกิน",T(v=>"คนละ "+v.extra+(v.maxExtra?` (สูงสุด +${v.maxExtra})`:"")))}
+   ${G("ราคาต่อคืน (บาท)")}${R("วันธรรมดา (อา/จ–พฤ)*",pr("wk"))}${R("อาทิตย์",pr("sun"))}${R("ศุกร์",pr("fri"))}${R("เสาร์",pr("sat"))}${R("หยุดยาว / นักขัตฤกษ์",pr("hol"))}${R("ปีใหม่ / สงกรานต์",pr("ny"))}
+   ${G("สิ่งอำนวยความสะดวก")}${R("สระ",T(v=>esc(v.pool)))}${R("สไลเดอร์",T(v=>v.slide?esc(v.slide):'<span class="no">ไม่มี</span>'))}${R("คาราโอเกะ",T(v=>yn(v.karaoke)))}${R("โต๊ะพูล",T(v=>yn(v.pooltable)))}${R("Wi-Fi",T(v=>yn(v.wifi)))}${R("ทีวี",T(v=>esc(v.tv)))}${R("ของฟรี",T(v=>esc(v.free)))}
+   ${G("การจอง")}${R("มัดจำ / ประกัน",T(v=>esc(v.deposit)))}${R("รีวิวในเพจ",T(v=>esc(v.rating)))}${R("โทร",T(v=>esc(v.tel)))}${R("ราคาจากโพสต์",T(v=>esc(v.post)+(v.old?" (เก่า)":"")))}</tbody>`;
+}
+renderTable();
+
+const VOTE_URL="";
+let votes={},me="";
+try{me=localStorage.getItem("pv_name")||"";}catch(e){}
+const nameEl=$("#myname");nameEl.value=me;
+nameEl.addEventListener("input",()=>{me=nameEl.value.trim().slice(0,40);try{localStorage.setItem("pv_name",me);}catch(e){}renderVotes();});
+const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
+function renderVotes(){
+  const cnt={};V.forEach(v=>cnt[v.id]=[]);
+  Object.entries(votes).forEach(([u,x])=>{if(cnt[x])cnt[x].push(u);});
+  const total=Object.keys(votes).length,max=Math.max(0,...V.map(v=>cnt[v.id].length));
+  $("#voteSub").textContent=total?`โหวตแล้ว ${total} คน`:"ยังไม่มีใครโหวต เป็นคนแรกเลย";
+  const res=$("#res");res.textContent="";
+  V.forEach((v,i)=>{const n=cnt[v.id].length;
+    const row=document.createElement("div");row.className="row"+(n&&n===max?" lead":"");
+    const a=document.createElement("a");a.href="#c-"+v.id;a.textContent=(i+1)+". "+v.name;a.style.color="inherit";
+    const bar=document.createElement("div");bar.className="bar";const f=document.createElement("i");f.style.width=(total?n/total*100:0)+"%";bar.append(f);
+    const b=document.createElement("b");b.textContent=n;
+    const who=document.createElement("div");who.className="who";who.textContent=cnt[v.id].join(", ");
+    row.append(a,bar,b);res.append(row);if(n)res.append(who);});
+  const mk=Object.keys(votes).find(k=>me&&same(k,me));const myVote=mk?votes[mk]:null;
+  document.querySelectorAll("[data-vote]").forEach(b=>{const on=b.dataset.vote===myVote;b.classList.toggle("on",on);b.textContent=on?"✓ คุณโหวตที่นี่ (กดอีกครั้งเพื่อยกเลิก)":"โหวตที่นี่";b.disabled=!VOTE_URL;
+    document.getElementById("c-"+b.dataset.vote).classList.toggle("mine",on);});
+}
+renderVotes();
+async function load(){
+  if(!VOTE_URL){$("#voteSub").textContent="ระบบโหวตยังไม่เปิด";return;}
+  try{const r=await fetch(VOTE_URL);const j=await r.json();votes=j.votes||{};renderVotes();}catch(e){$("#vstatus").textContent="โหลดผลโหวตไม่สำเร็จ ลองรีเฟรชหน้า";}
+}
+load();setInterval(()=>{if(!document.hidden)load();},20000);
+let busy=false;
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-vote]");if(!b||busy||!VOTE_URL)return;
+  if(!me){$("#vstatus").textContent="พิมพ์ชื่อของคุณก่อน แล้วค่อยกดโหวต";nameEl.focus();nameEl.scrollIntoView({block:"center"});return;}
+  busy=true;const id=b.dataset.vote,mk=Object.keys(votes).find(k=>same(k,me)),cancel=mk&&votes[mk]===id;
+  const old={...votes};if(mk)delete votes[mk];if(!cancel)votes[me]=id;renderVotes();$("#vstatus").textContent="กำลังบันทึก…";
+  try{const r=await fetch(VOTE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:me,villa:cancel?"":id})});const j=await r.json();if(j.votes)votes=j.votes;renderVotes();$("#vstatus").textContent=cancel?"ยกเลิกโหวตแล้ว":"บันทึกโหวตแล้ว";}
+  catch(err){votes=old;renderVotes();$("#vstatus").textContent="โหวตไม่สำเร็จ ลองใหม่อีกครั้ง";}
+  busy=false;
+});
+}
+</script>
+</body>
+</html>
