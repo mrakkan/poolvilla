@@ -12,7 +12,7 @@ function doPost(e) {
     if (!name) return out_({ error: 'name' });
     const s = sh_(), v = s.getDataRange().getValues();
     const i = v.findIndex(r => String(r[0]).toLowerCase() === name.toLowerCase());
-    if (!/^v[1-4]$/.test(villa)) { if (i >= 0) s.deleteRow(i + 1); }
+    if (!/^v[1-9]$/.test(villa)) { if (i >= 0) s.deleteRow(i + 1); }
     else if (i >= 0) s.getRange(i + 1, 2, 1, 2).setValues([[villa, new Date()]]);
     else s.appendRow([name, villa, new Date()]);
     return out_({ votes: all_() });
