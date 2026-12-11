@@ -38,7 +38,7 @@ function remove_(d) {
   if (i >= 0 && String(v[i][1]).toLowerCase() === String(d.by || '').trim().toLowerCase()) s.getRange(i + 1, 4).setValue('removed');
 }
 
-function num_(x) { const n = parseInt(String(x || '').replace(/[^\d]/g, ''), 10); return isFinite(n) && n > 0 ? n : null; }
+function num_(x) { const n = Math.round(parseFloat(String(x == null ? '' : x).replace(/[^\d.]/g, ''))); return isFinite(n) && n > 0 ? n : null; }
 
 function add_(d) {
   const by = String(d.by || '').trim().slice(0, 40);
