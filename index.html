@@ -137,9 +137,33 @@ details ul{margin:8px 0 0;padding-left:20px;font-size:15px}
 .note{font-size:13px;color:var(--mute)}
 </style>
 <section id="list"><div class="wrap">
-  <h2>ที่พักทั้ง 6 แห่ง</h2>
+  <h2>ที่พักทั้งหมด</h2>
   <div class="mute">แต่ละที่มีรูปราว 25 รูป ทั้งจากเพจ Facebook และรูปรีวิวของคนที่เคยไปพักบน Google Maps ปัดดู หรือกดรูปเล็กด้านล่างเพื่อข้ามไปรูปนั้น</div>
   <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.addf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px;max-width:900px}
+.addf label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.addf .full{grid-column:1/-1}
+.addf input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;color:var(--ink)}
+.abtn{height:48px;border-radius:12px;border:0;background:var(--acc);color:var(--accink);font-weight:700;font-size:16px;align-self:end}
+.abtn:disabled{opacity:.6}
+.rm{border:0;background:none;color:var(--hot);padding:0;font-size:13px;text-decoration:underline}
+</style>
+<section id="add"><div class="wrap">
+  <h2>เจอที่น่าสนใจ? แปะลิงก์เพิ่มได้เลย</h2>
+  <div class="mute">ลิงก์จาก poolvilla-plus.com ระบบจะดึงรูป ราคา และรายละเอียดให้เอง ลิงก์อื่น เช่น Facebook หรือ Agoda ใส่ชื่อกับราคาเองด้วยนะ ที่พักใหม่จะขึ้นให้ทุกคนเห็นและโหวตได้ทันที</div>
+  <form id="addf" class="addf">
+    <label class="full">ลิงก์ที่พัก<input id="a_url" type="url" required placeholder="https://poolvilla-plus.com/villa/previewvilla/..." inputmode="url"></label>
+    <label>ชื่อที่พัก (ไม่บังคับ)<input id="a_name" maxlength="60"></label>
+    <label>ราคาเหมากี่คน<input id="a_cap" type="number" min="1" max="40" inputmode="numeric"></label>
+    <label>ราคาวันธรรมดา<input id="a_wk" type="number" min="0" inputmode="numeric"></label>
+    <label>ราคาศุกร์<input id="a_fri" type="number" min="0" inputmode="numeric"></label>
+    <label>ราคาเสาร์<input id="a_sat" type="number" min="0" inputmode="numeric"></label>
+    <button type="submit" class="abtn">เพิ่มที่พัก</button>
+  </form>
+  <div class="status" id="astatus">ต้องพิมพ์ชื่อของคุณในส่วนโหวตก่อน ระบบจะบันทึกว่าใครเป็นคนเพิ่ม</div>
 </div></section>
 
 <style>
@@ -203,7 +227,7 @@ button:active{transform:scale(.94)}
 <script>
 {
 const GM={"v5":{"r":null,"n":0,"q":"","p":[]},"v6":{"r":null,"n":0,"q":"","p":[]},"v1": {"r": "4.9", "n": "22", "q": "T.RADA Pool Villa Sattahip", "p": ["ANWiy9SEMyiOuFXVJnj_AdAm1kLxAljGw5B4cvSu1gGfb7ya02157Ys6Sww5hAgfEQqIM2qvi7sXP9nfGLLwyhy9f7gnANmHBZRNSKWOEvTgkQ-tQCvmZqemVmmROruExZ8kTzz6AxXZ", "ANWiy9QclejA7pFPJ4rYK9RzWOfvieABYD44pNotf1A1I76E1kBFsTVqCSKAHOuotzMNp8YLUlYAodvD4aKiBNHupoZtk2O_piwL8LEL_0yCSHNGAyRD3PB6I_f44vHokG6_fLg4Z5xp", "ANWiy9Rnc8gNlwIrcnikdrDmpob1pD5aIpg3QDFaaI3uJqorwuvNpcTnuWME82pwBhSiDnLDtTwLd0ZUB7MYR5m2PPLf527CEwoXP_bQ0iDRKkcdKPfi3M5mttE-zxbXrXufrccMWXiK5HeiAGAo", "ANWiy9RadJ-kMhO2rh0a4GW4AiwvsdkalGRMzTPJw2qAfbHX_7uDK0GB2ofROAunMUtqLBOtV6DALbzPWwYbqnIyIK7r-iD3V2O2TWkPOpg8D_1DU7clvUa2a8XK8vRVeWBSOABR3h3k", "ANWiy9SUk-TAal3zfasxALJW8M2ixmY5btwOWckUVQ2o56N4lP3jWLUZQVg9KwTqxsX4MVCmBaYkMUscyazTadHhQmZn8MzLqHO0CoRmBpWwM9Mh21QgG8q_7dc6WLrT63_JoRVtfGsG", "ANWiy9SU1vveA5nAn7vFW7PNW5WMjqJeve09oTsp1PrhO-JgTYjjDlkLJwDO7WpQ08ev2OOiBC04do3PQKqW3iD4MB38KROABcpF2GKklmK-y9cEFmQkI5tIQiCO5ZcSKHKF8fxg9cUP", "ANWiy9Tv6--GYykhXvwsLCeHRBLGBo4FIID1HViJwmqpfk9EbVQezBNIByG4T1nyLBVbcoMk5ekE-pcC1zm6BSrDD1wxCGAWU2PkEebHnoXS1okj0O9afuCyt3q7ZngZH_xyzMGR4jkW", "ANWiy9T3CCLrj0LXsTJK6Hl5-OAhc-rfG-qqr0TPNdO2nm_bhSO25wtIzXUvhdFddZbJPFhL8awrLRiJ984oGwdNW0o2DHmLrzT1oh59rIUqsusuHJGVULhQHUYahDF8AAkyPu4QEUEo", "ANWiy9QxDnzykSWrRc2ECsU4OK8EiZGFI2c_ow3WB7LyHZIDy90Ik37TrSJz34hVdhHnkU-ZU-myCXoPAE7JZHhOjk_057ngSMW0u5ZjisskEEDgNtSLBi5kTFWokNkPSgaAxL1H6g9l", "ANWiy9RnJh-sBo2l-4RV1Ckb79c3o78s8MAYedqkrjida0rT-18NiHC1rspKRIT-RI5XQ1r1A6dJDLtNjSvj2T-Ax5v_sYJmN_tiY9vE8EORZoFd6XYKUL_O9msTSdQTBmw_EQ4_sTEOKg", "ANWiy9Ssk5jAqoMTQ2NVNfsuxs-FAiEt8sfxF3C0u8o7JCoBMLZcm5g9LcST2EekbB1Wa6MqOBzU173cLad9392JugwoJQ7BeZVqLNOakDBRH7gkBwEX9yv-unVVpw07hjsifADd0O0vQ_Yza07U", "ANWiy9TcSiWin7BK3U73yxU8EyzFsy4BuUtIwIpNDMOCMwROk-Ttx-0jsurhdQNSeBwxkEr5uNXHO3kXwvsqbV1nCtBkSnLEbaxPeSG5wDXI0z3QN9j8oipZpjc_dAm9Zz2EtoLHz24", "ANWiy9RPBekT0LVPFNctWarrQLLKNiS2s7pqd10nk9JtwXo7qOFJ9HLZRE5I1zd4Jweh-ae8SwZd6zHEmxdU383KdLuSok3MMpWccNywaqNAUGyRV_zWzdohXfKk-JfOA1DKJpQl6O7II5MyJmE", "ANWiy9SeuprEIahYwiCIAXxBV_4hEaDqxXyEt-f0z3_ZsDwFdsh78s8AJMXUQg4IG33647FdOTOAAbJc8qLj9giDfsIU5uVJfVbUcjD-1O--dqrzy6stkGMMKFNtsSWv8YY4UGN9a_Q6r35z8DC6", "ANWiy9Rz4Y_8bS1fNRPwgdfGuxrTD3bGUgG_1nmg-b8oZOto9-aUOzqsU4FOofu2M_ORUiNwv0SmWBAizio9ey1Xqg_eCcxloGgnOzfcr_C4ZTCn5dMBmk1-26trsY3ZSfwnAKrg7IUPtCJIIOyi", "ANWiy9QmNgtF-Jvbi3-nNq_ARA8RQ73b4wi8uyqzuXPFeQKcn6pG15zZ4vGiBBQPDIftc5qx_FQBOCUe21yEePxOanJWwB0sYU3ioiHZcL0FjRM2lq1Vt8ayJ0gGzQSFbyIKD92fU---MA", "ANWiy9SWQgD3-fpFoL9ReBUCpVdBBGHitlyxid7BTUak7uM2THedS_K7rMPTozk3vXV3ieRWtBrSqdXvMWoxei5DNn6NdRVvfpsiKxHhDBHrhO9h3CCJEsm_xmUEvq8UxID_E95p1ohr7A", "ANWiy9TDzsEqp9hniKmBtXx4WT-nOVj6nUushN5hNNBMzpq1wsGwI3NteInbIFGpnHaI4noFBLlbWZn5bwTbEhm2lpsZI9TMcF06HjYmjs0Ro7hH7JZje85eAlTrHoTDYB4RUI-eqDzXYoNwUl1d", "ANWiy9TlgXDM2kP_7Eh02QB-74qJ6AB8Rm5L9dOPUgbo-kx8imWCId1eN6-RuneXsUdQil_3XGnfeDC8--3XThzWRjF_t9W4OqKyp3c9pktBwpa1JzMCBMiCBEd4jML5EWk4bZBgXgu60w", "ANWiy9SuFaNpztT4o7dbUtgUlBi2NxJQ8oOWnjxG9JasceP4SJEZaIRPkgNW2s6axIdxF8w2Gp5b4VFn_Q9PJAeNGMSmUAwwKqY4zYG5tOBI7026FmLO3ikcognyCee6qFEh1fQKtfmKNvaBms5z"]}, "v2": {"r": "4.7", "n": "33", "q": "Khun Ta Pool Villa Sattahip", "p": ["ANWiy9SWISjimeRw0ZGJf_GkiOxbaGx0M41mTgQnB9-4r3k1WRY_4dMTJX9rDm0dJwpZaOdfrtlWId0OyWSwqIfOVLgn8G801guUXPCOk7cuILF9zjG3rMcfbXTFVH9lS3hQTbyWuM5BynHX4ok", "ANWiy9RqTenrdnOO44mEbB3lVn3jzFR3SMH0XTwy4eSQInpkBTr5l56AwwUF9VgoNXVY3Sy7bO_5jCr00mTcc1yq1htYGUG0PfiWOxJc8GS_Uzq2pFVC-ET4F6fbyS2e0RV-U96bdnxv758_lsQV", "ANWiy9SW80jpMvTZlQZvw3Tk8P_kMakSKAOBhaiEnotMTZN27GHRwn9cFW5tZJHFNeLGC5KRBlbabNVUNSlna8gD4Z3EmJHoIoztH2DhfiwJI-_MXPQV0qwvmB4ghxw39V83B9pcr88PdUpwiEA", "ANWiy9Q6itZX3edWx0l9UvI6_od4ZAqDoM-GRJalg0yWQdHxdZlLmY-zYJlUkh2reT_IqRg2W52MFY8xmBQvEYc8X4SDDjBDCPjmKrhr3VAnqvk628DGzs8LyWEKw-MmTLkGD5RkpBltop0gdfkl", "ANWiy9TEyBV9cMH35vyZGmaSG4zYQJAOlxoP7sW3ydBjwKSEwl7TN2ynF1OObqKXAkf0UshIx7xzVGr5iBS4qNGlTTL8YCHU9sM3KHDwfENKz9PxfR7xRch5MB6AmwvAb0Ku6tygsJTSNJH2pr4W", "ANWiy9SFzRwyOe8AL17es6KO-tulTlDDJPll7DubIVD0FW3EzdqwWuABiLf0fMm5cHnPmpzLx7mH6cQFF3J50MLmN6IMzWgZkWOY4Jf6RieiWm1XN47bn62YF6E8VHKiJCA98rZVZX6tCk6a0YUD", "ANWiy9TkaF_oZxPlWVssWeLASZ9N0Jy5GKZvWwlGnJU4CymkRbMa8sXlsycwQrhPX_2HH76n9V-NXsFc6ARe6XcRZprriFhh2ojBSk6hkkCJ2NTtz4g_xYVrSrOJf0IGCxV8XSLn3DiwV5wRj0S5", "ANWiy9QIQ7YLtIkbdBd0EaZgzb0zCnPjk16j3AsPQf_HFDkegG70uHiLSi4VxPg_VDZwiBu20vlKSHvQykbJFHOzWJgLLHRH3o0Kj0tq-VxTTCuXytRsKRygj09JdkMWl6iAxMAeGg85WB3pzPvJ", "ANWiy9QutCwyjoOQgidDO2UgF0FXBxcuf286tYyQ6B6GoilfrSYcFF7iHeEkULEq9-_dDvkLJMCpn3gvhhZ1KZkJ4yw-T3Be2Zna3cLJ9YtDpHt_GHTUukwtCJFM4Dz6pbL875HyZ-nPcv5ugf4P", "ANWiy9R52hEujowm0OOPxkqAszKH7UI8w6pzbJ1aq0cKrM2vNQlG8Tkf5j-jo82JjF74iX6qZCqqZ8A6shbYu4xyOgm0yXD7hAEhl0Wv3sBP4Tn-mG4vF-cq84hjo0xK157sPhfDxfKV23IGtj3S", "ANWiy9RK1Z70AXy8pqP3I-z5QXlTwbhyffSJ6T5_XqypRbz2p9ivhcFaQ2GteOcG02ikr2oiObQZjzwvcNWlB5p0EvwhKk5xJUFtRc4n0VQ9se7NugjQXLz50zHt7VaI6fRceaNjKrjd41mdA8n4", "ANWiy9RWrXod-DWrfJfThL5KqjCPbBqxmFVXnx4mTSsnhaErnZIm70uVdHiDhKB2GSVvoHsvHeQWsf1FgDYR96UtZqphGOlFHjJlaPQz9ZPFG2LTsrSJ0rWFK_u4zPObMv0NWLnApVJSZNe8M7s", "ANWiy9Ruy3jL5MfZ7Cqa6uFVnP2dr5hOEkBi16RLFZmq04TsAOjMwniMfbsDKJJCMKZSOUk-aTgn9wW0bziCQqwyaYAP5vvEmFy5BCe-2UsSyRj_RvgOnCwWuOOOzfgJ6U_sKn3jq2Ujbsri1SNl", "ANWiy9S5CBuyXFeq4m3UUhajFbPRdY_CZ0-WARD_UvD9OdaP7t0sSI6-rZD2motqrhQE1kZeC3Ppv7Hi3Vje74ZZYYnfE_8UUB5clVwMTAkSSvaEN-H9tQUfq7Pf_9YDOpOEYBF5k9bQ64HVNmWQ", "ANWiy9R5RNA7-5K60WcGIaZFYIvWEE5oifztGjaAXKIAtdGG15o3Fix79ClW1kDsWCnL9WliBcXDVV0BQNiYwtoTnQ3mo26A0vIIw_yWnFLz_tUD3twphTqNxc4TKnbaZuYsCOAH4HpYIQ", "ANWiy9TzTjsmB9jtzW8Gcsfl-Ln_wOxK-JumJ4U29Ldkmcq1a0X4ACKs_Bwy24oXHYcSrMS_27THj-xqnPhZDd1OcxQoXdFas0zhx5V0vP4LV2AXX3D586Tb2dRcGMchAyx87idGn3B5RFz30xcR", "ANWiy9QVgBWNnKuK69c7kL3PH-Q-CpKyDhQCkCHPTcwRWD_79AVLqB9j0hGQFUUYW7mZ2LxbBdSGEnG9y2zsWZ5-Y6LrjCD71PJb6hZGy0ZubV1ruEORwZzzlC5cQ6Ws3C6MW2M8baHot8igpm-O", "ANWiy9T0JM5rkTl3bW7IrDjfWjpAwxyowRFfqZTGcHrZ8vaso7LreonmttZLZ1evzllWWF7dt8b0IkU86_QC_qewmUbxrwYBW4Q24Yer-uQ-x3s7jgtEjsrOTWHlvS2wwPXDj9FMmsa6yyNj4NI", "ANWiy9SsZWL2JQiAgD2cLpRJfq3bs1VGzTmyTkX6ATlN8zWpsn-_ByVslMJKuUHOiBYKUnc_Fb6blUnwFwG4sS_AxGgBJfVE6J7S8eJLKeMJBRnk1vWYh91U4GueaFqxFlmeSj2LJJRK_B_mDvi6", "ANWiy9R6adDL5ywtF1ecTbRWc51l35p3IiQUREl5hS551xI2pgSn-Aggl3q6zHprTM5eVLDPbMZc1HrLkPPs1Vcu4EQzmIiF7jJGen8BPVxVPc-bxN-MHeAIZAAAbVSN9N2MxP4Bh3IL7ubsJZes"]}, "v3": {"r": "5.0", "n": "19", "q": "Grace House Poolvilla Sattahip", "p": ["ANWiy9R_DjEDWol79QwVs1f1hBc_SzrDGiKa7k_MaEdTXd9H20LUofzvN_HqDyN8IGm20zvaZHaLzwjcOR6yx4tH8wlXCOYcF6jc7QFq-zNunmppEiJXib0eEmUAGDEh7UKsDHpWVnA", "ANWiy9TvaI-s3lhtjn3FLIaQnJEKYhx5A-zWuixy2FSm9NHzLpouJV_mVDh2YJOVeLfCFwhETnW5SQFmGTuAP4gKSlssQHOBr9mfrR7b32B0bei_MUI3QdUntheJ6DevR8QwFVHCqbrAKAQU-kxO", "ANWiy9Tr3eHfQrIAXreW0To8_Z9SyhzoNZJUgK6sRv7hI8lF_COIitGmKBkQLUgzyaDx9H6f73XebmhYeXarHGmdi3naOBQwknhjJ5_zBVzZJjiekDG4jFe60WKNMY7H91A-4MO-FcdA-dEeQMY", "ANWiy9QrdtGxxEWSsY0oOssOXw3hLG-sctcm1MdMBdkt4wevtySuErSoAa5qIEU6nYAFfS48A6iWxoWVgTgAc1B1CDemwL3YLzQ7df9kxf12nkVbzntsInGEL8fbieWbFf5agTKe6XoAfjQ0RHOl", "ANWiy9QG5X-UPQmLZt9B7oi4lKvUoZg-5ni0ygrpFkhkFOhh6G9QyUgvmdpLELn9DP6YmNAuQkEOS6vkamVkfXm3knF05Eb7cxJVrx0L1AmmKUyfPSl6intBkliBDE6qGzHqybd-We2KC_PZKJ6O", "ANWiy9RTZ5NtPsU-pplFPyNOZCaQmlBpjodzK101DZx4CsJNV7YVaRfmUPz4x9W0fVGtt4AEjqNamkZ62ZNB5aa5xu-pJyRK9CydM8-SzDhsFc7eJLV5iWOjLquKz-Awzp68_BHdGYBKb909llvs", "ANWiy9RmXs6U9RzfDJV--fAWHBVu_tc4mRfbVRSQdKP6Ol2OAFusaW5BbMWxNV2ew4Ilv5cF01_X-5D5rWaHFjLDxNwoplWsg29FTqvNlkuZzlgIrHwMyii6k9Te1HP2i0kKCkTfqtRXEFmT-mc", "ANWiy9TGwUPaCyQXhkOWm_LyyYNpTntmsyglMzLfdM4QHUfcdElqa53R_rKjyZKqoFQl9g-Ked1gpiF_-SQ5X7UWnjov5rPqfwGgW9PJojHf_WPmbWZ4kvxU5CAjFOjpCnwWMgcRpmSuQ-a0yisF", "ANWiy9Re7mG4E0x6kz0mTzYJqZ0lSpjXbo4CuZHIUlTUi72w3K54SumT_5hckNQ6DDxv_pj2wr6Jr282srUcfxb6bHHEzIO8MArjjrIebcGjTDs0LJES9Oyzk9J5YULmGXJL9ss11RRCnyL-82uW", "ANWiy9TiU0LVyTxCkniq15DQwWADJn3-6hCvSMroNx73wtOLzucH2PR_rjhg98BCTvZPkgWP4jxjK5bupLJkqCl23kAq5-zt3yhjl70DDtI4VerEfYbWkslQXxYGVtrhEQOIi-ARM9ra6rmV12uv", "ANWiy9QQAR_uRCMFuyudn9dCGCDPXCONHHNJXKLZu62b6pY8lJCyZxm43sJyMzBvRye9qjm8fLY24j-uDXo6KTUSxSBAPZZa8ykch6LsoB2i3ow0GbJ8aNxIdyBHmIb7gAUYLpp4IS8Y55Pu33Kf", "ANWiy9QAnp3rJd569_igb26axjY2qeyOUfKvp1HZ8PqKqS4brmNHGFTX48_aokI-czmAyzr-xmlVnhsYjCMsj0XznUwVXTmbC8rrVizGYHhG4ANtMLoyGHSJybT3qGfmQpxooIh-efYEBnByMG4R", "ANWiy9QzzbwDZPIDd-BxZFwbFZ-1MJ3djJaKAKezAx4l0hXYt2xZL2YRxra1l79qhrXPy_EiCWNCj2uG-vOfLHkjniXMQuJD8UzANLcjNzAG1pKD3C48SoJsrxb_wTlewsuZJvZ3vSZaQdRvH80", "ANWiy9SfLXpkhFk4tGkSheTAwBwJ8gS140lIzSbYbKG_6ZhVk3yFAdCppLQqnKrflUPXWJPdtDUkwiLf8YKEBtLZSCl8zh_Psag2DRg2iGtLNez4fEc20bg2cImv4yqwvp3Apkeu81XfyNrBxzU", "ANWiy9TBX_P2XhSEXFj0hgESS_tflGLZOogc2oOMbR6rtU60j4OCdKB_zr64Uqvm3DFq2mzWUaOT6RgyA0tYwgAeEY9pnAk3wqwj3nD0x24Ewp1bE3t0MOAzV8RMp7l44XZ9deqA8KT-UmaA9ggb", "ANWiy9Rjnz-bIUzXIdiSVtwSB_A2v9BLVGgD3ZDkLUIc4PHiaqvukf3RHag-qSdyNOjOrQm8gBuTCzgJQ9JZYz3LKyLa2tlNESbU4qG4iLe0t3zXjOzSC9TfbQOm_q8m91migkTwsTZSwKyC2uU", "ANWiy9RQ2BLFK4GPxbQ5KnrdcJ5A29DECkfRDc8yQeTIMHX-ZogcPMBgWPNhWRON39D2jR_ve2hAMPx0Vvmy2Qlw2YgM3FMhfaIAxiVqc1z58Ip9VCtszkEROaTVMcuELmF1xyd-OmxrGHIxB_XL", "ANWiy9TgiWtcL5EqH7eEQV0G6PmPQYiOGP71kDntFprC72rvEMSwZLME2weDS-g2hulCandT01-kgH8f2b3Va9UmoygOl-cS9qPnBfGKjRQMY0bYrVK7TWrpq9gPilLlM2xy4AjqgtEZCcGIs4k", "ANWiy9SeVSUKK4h5I8JyUolH9fy-A8W6V4W6UJQQQR9rb-d9vzBJyw1pKbW6mrYPFYMYt3wI4-SjTKLiUMkMzXf2dJtV6WglPcDXMgq8_EViC5EzMRbLEe_YoQO9NMMECeYAaImdKBs3WWyTu4Uj", "ANWiy9T8ZHqukUQD_ph3YajFoKYDV8NMdmvA1hBScs-84CKKukfqWl87MAK0r0N0q3J49QY2NFpjfkUB5j-yreT_A4zPgwe_cQa0TbHQVu9L12qWJ3RCz08zDhaUnJPnML_GyMZrMGO5o3I5klo"]}, "v4": {"r": "4.8", "n": "22", "q": "The best house pool villa Sattahip", "p": ["ANWiy9TLTncWr4NBv1tCVL9fBgkSkJS41XyT6i-iFypGaZLm1y_Y-vUqf7h7DyRrlO0E8KaZlIVmykF_yFpjkxUrmoQCwGMZ-BXSa_cy25YeiYEftIvcXtTK86igLS9ZJ8nWWNlOVmlV", "ANWiy9RDDoAM40sRQrUa1E6nxMVq19a1BepcYccc-I3u2wHcD4J7XxnMWh0B-nIgUEEfLE5CEHsxBsydOGAE9srLwsd2tK791jIVLW9nC1385BEpEorgQ78srqBOKX-CVKI6s8WAWg-D", "ANWiy9SGNfPtNo_Zk23HaECsav13z8erxqp1ZDNO-G4s7zh5lHNNb87kb4gNtYs9B2ye-09llsJPw9BfU3wH_eNcbtoMQ-VSjzsuq-KUkpXn9Y4IZse6FJCXWHi-nh0RhEdZrnos0duz", "ANWiy9SqyzkbUPYO4rDeGsZOlgaNLDxpNppdSopVDQM9zys8JlSH4sLHorSm7Fo_Mifo8zTcZcvAVyugC7F0kEW_So0OSw1oDj0Pz2IKOCfCGliAJfqQ_j8SoKSCG2m3y1dfUBLosFLU", "ANWiy9Qa8VppYhdk91s7wE7fqE5Vl5q0IbffiAakfcJ8XWZX75IzIswY5WAU_6Uwr6WIUc8mOV9P1wVGAOieYiA8ldz-1lL5p_BXWDl1ZRQhCJnHjUJj00Irv9ctmS_HLTQwNJkJ3_Y", "ANWiy9Rz-PcGllykCikXtnxzkoe852nSDekv-FShRcJxgoghqOjskQZjReQjSF06K_EFwnMILgwNgI_oFNhYafRtx7CgG0FUWTuImMpy_-y4riQieB1nO6LiX1azuk9hSiLp-6YxdL4", "ANWiy9QoMoCrsnt7HlEJ8udA7gjNtRH5nCSitEetGYvwau3Hp9EfsjH98HYkSx3Fq__MQH-YnKLuEuv5h0UXKhG7rYobPD1rlS48rnkO55OfKXlE3zO9u2v5pQDSWubMcZHXC0qhgI58tQ", "ANWiy9SVaDTNW3sQEZBQr4ookNEUk9p_pAB_MQPFWKr82Ano23jaVFnMLbZ6p-FdwXRG7pdwu0ssrQ_a6X0Myl2nqs_P8LEyjPf9GgI3-LSue4W1TmjeQOPRZhUWfpYr4DWBrbZ50TDs", "ANWiy9SldyFl633eHCH1a4FCGhyl8bC1FbwqXCSLX6g_7M58EgcWoWWS7JnAOYSHYvxxXnOyxAwTyqZpJpOHuFthHx5eI0zCr7X1o4bKr12WJDgnexdxqzkmwcXI6ABVmJaZVJls2InU", "ANWiy9RZGlhmYrZQwWiJ3lBh9g-sq_IksRBp55-DWcdQSgqPxIJQkFPPR_vxO4dl5hRdjaAjdyPxpIMIrdSE09KDCabLFCX_lP8UuEsApPz4o7QutSgOi-izreFsFVq3cX88JXPqxlLk1g", "ANWiy9QTwpY5zn4AK_q7u45Qn9iNVw5DmkEXXX8YusTXHJLvXoj5BEQsdlYoReLyIxK1zowBCDhi3gmuLdcv8LaIiT86HLj0cnjxfsHgAPWzMABy-r2c0kAoDu0W0oCwA7njnt12-JQ", "ANWiy9S8jdFIJnDr4URCAzMHTzrgLnfJ3m9OcZEgqVNNzVsJL23ApVtMEVXLDBg4Y0lO8Ck-ZLpW-KYDQ0iMx_VSz0eynmM7oIL0tj4L5CF6txZsJWdAA21bhZRtrGV2gQlAhoAQB8CZtA", "ANWiy9RU0oQEPdvx1VBEdd5MPSpfZmSrD8m8jRnAyEY74cu29349CtgjbGrU6PBejI8Yh-ThoTlmO2DKx4GSBhHaZ58HBPEhlUQG2pAsamf9SzfL1O-RGSFDcgGaXN_-IY2vFXZmSRhYMQ", "ANWiy9R3v1tucEbEA1-C39A2rhkBLA0xCquPVQ-er2Dik3rxXd6Fj8ngraCUBUCytIcwC_dVxeCPwexSHrQ4cHuQawX_EC2CoTG9G_TLzr9Yamfr4fSBVbmLPPYVsH95spo1mpwQutVfijOeIvw-", "ANWiy9Qnl0qGoZj8-QyENsLjFMaoVQs6oqaAp5U5iPAQqdBlfyMpH4TiprLI2je_Ki-8HtVXXUPOBvROVX7kHxEnp7Jh8rF2HWQxGPALs7bPkCaewFFwdy2bTACIuxwywSUy5ineifrB", "ANWiy9SnESIUMJMYc_oTEW2No1Mh_Yl7mss1adPd3cGgB_PXXkQ9MdKPT4MqX2MWFJ4dujMjq1cWBhtjxDIPphfXxVOad0TGj1aC-L51cQzzPJIVM43kF5SikrvTJcLZilO4FoPnjof-", "ANWiy9Qwk55q0ZKyv8XYLWJa4rTHpSY2pdU0MeAMhVbK12x6_W93DTWBLcfNuTjbUAq9MceRoykD6te0Bge2D7kRMFwVYWms6t8IgB5rClCiJxs9TIjyxdbgtNg5NqtMy3b895s82Gjx5A", "ANWiy9Qzr-uY2BuF9v8qF9DRzUnd73nX2Tx1zU24WxIyRD25udPW8C4dRg6H4Uap03LVxRVI-Sfky9uqx5UN3DgNCmZXH7FTmnriTzM__zzh3aBeuTm0iAoNLtxLgSOTkGI6EhUDJn9_s6co9_da", "ANWiy9RWw1BIfcoGsoi32CpGrMOyH3fKO_UwsppgbWbDOjYVR2-2SSQi_vwujldarJxPvHwxtUIZAwqDztxvEAJ4f3lDAOXlHtg5jr4-51aSDunRsTknnA5UhrDJR62hAnteq5Ia4WoWdXdxld_f", "ANWiy9TjbaSaBAE1NBbGWNJJ8gUuZAWWlJdIwu5INcFU2n7DOOLVMU8geZIIjQIHnKWyDCnRshJv1PlsuXsjm88Vu0ldQfM960m-QvSb-b2zeiuz1fVFLYyHG4iBuVw30w3O3-lL6q9Y"]}};
-const V=[
+const BASE=[
  {id:"v1",name:"T.RADA Pool Villa",area:"พลูตาหลวง สัตหีบ",img:["v1-1","v1-2","v1-3","v1-4","v1-5","v1-6"],bed:3,bath:3,cap:12,
   p:{wk:4900,sun:4900,fri:5900,sat:6900,hol:6900,ny:7900},wkLbl:"อา–พฤ",
   extra:200,maxExtra:null,extraNote:"คนเกินคนละ 200 (ไม่มีที่นอนเสริม มีผ้าห่มให้)",
@@ -271,6 +295,7 @@ const V=[
   tel:"ผ่านระบบจอง",line:null,fb:"https://poolvilla-plus.com/villa/previewvilla/3857/424",fbLbl:"หน้าจอง Pool Villa Plus",map:"https://www.google.com/maps/search/?api=1&query=%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%88",
   rating:"ยังไม่มีรีวิวในระบบ",post:"ปฏิทินราคา ม.ค. 2027"}
 ];
+let V=BASE.slice();
 const $=s=>document.querySelector(s);
 const fmt=n=>n.toLocaleString("th-TH");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -280,22 +305,24 @@ const DN=["อา","จ","อ","พ","พฤ","ศ","ส"];
 function calc(v){
   const d0=+$("#day").value,n=+$("#nights").value,hol=$("#hol").checked,ppl=Math.max(1,+$("#ppl").value||1);
   let room=0,ex=0,overMax=0;const parts=[];
-  for(let i=0;i<n;i++){const d=(d0+i)%7,k=dayKey(v,d,hol),cap=(v.capBy&&v.capBy[k])||v.cap,o=Math.max(0,ppl-cap);room+=v.p[k];ex+=o*v.extra;overMax=Math.max(overMax,o);parts.push((hol?"หยุด":DN[d])+" "+fmt(v.p[k]));}
+  let miss=false;for(let i=0;i<n;i++){const d=(d0+i)%7,k=dayKey(v,d,hol),cap=(v.capBy&&v.capBy[k])||v.cap||ppl,o=Math.max(0,ppl-cap);if(v.p[k]==null){miss=true;parts.push((hol?"หยุด":DN[d])+" ?");continue;}room+=v.p[k];ex+=o*v.extra;overMax=Math.max(overMax,o);parts.push((hol?"หยุด":DN[d])+" "+fmt(v.p[k]));}
   const over=overMax,tot=room+ex,lim=v.maxTotal||(v.maxExtra!=null?v.cap+v.maxExtra:null);
   const warn=lim&&ppl>lim?`เกินความจุ: รับได้สูงสุด ${lim} คน`:"";
-  return {tot,pp:Math.ceil(tot/ppl),parts,over,ex,warn,ppl,n};
+  return miss?{tot:null,parts,ppl,n,warn}:{tot,pp:Math.ceil(tot/ppl),parts,over,ex,warn,ppl,n};
 }
 
+function norm(o){const v=Object.assign({area:"",img:[],rimg:[],bed:"?",bath:"?",cap:null,extra:0,maxExtra:null,extraNote:"ดูที่ลิงก์",pool:"ดูที่ลิงก์",slide:null,karaoke:null,pooltable:null,wifi:null,tv:"–",am:[],free:"ไม่ได้ระบุ",beds:"ดูที่ลิงก์",deposit:"ไม่ได้ระบุ",rules:[],tel:"ดูที่ลิงก์",line:null,fb:o.url,fbLbl:"ลิงก์ที่เพื่อนแปะ",map:null,rating:"–",post:"ข้อมูลจากลิงก์ที่เพื่อนแปะ"},o);
+  v.p=Object.assign({wk:null,sun:null,fri:null,sat:null,hol:null,ny:null},o.p||{});v.custom=true;v.rimg=(v.rimg||[]).filter(u=>/^https:\/\//.test(u));if(!/^https:\/\//.test(v.fb||""))v.fb="#";if(!GM[v.id])GM[v.id]={r:null,n:0,q:"",p:[]};return v;}
 const GU="https://lh3.googleusercontent.com/gps-cs-s/";
-const pics=v=>v._p||(v._p=[...v.img.map(f=>({src:`img/${f}.jpg`,t:`img/${f}.jpg`,s:"รูปจากเพจ Facebook"})),...(v.rimg||[]).map(u=>({src:u,t:u,s:"รูปจาก Pool Villa Plus"})),...GM[v.id].p.map(id=>({src:GU+id+"=w1200-h900-k-no",t:GU+id+"=w200-h150-k-no",s:"รูปรีวิวจาก Google Maps"}))]);
+const pics=v=>v._p||(v._p=[...(v.custom&&!(v.rimg||[]).length?[{src:"img/face.jpg",t:"img/face.jpg",s:"ยังไม่มีรูป"}]:[]),...v.img.map(f=>({src:`img/${f}.jpg`,t:`img/${f}.jpg`,s:"รูปจากเพจ Facebook"})),...(v.rimg||[]).map(u=>({src:u,t:u,s:"รูปจาก Pool Villa Plus"})),...GM[v.id].p.map(id=>({src:GU+id+"=w1200-h900-k-no",t:GU+id+"=w200-h150-k-no",s:"รูปรีวิวจาก Google Maps"}))]);
 function cardHTML(v,i){
   return `<article class="card" id="c-${v.id}">
   <div class="gal"><div class="strip" tabindex="0" aria-label="รูป ${esc(v.name)}">${pics(v).map((p,j)=>`<img src="${p.src}" data-src="${p.s}" alt="${esc(v.name)} รูปที่ ${j+1}" loading="${j<1?"eager":"lazy"}" referrerpolicy="no-referrer">`).join("")}</div>
    <span class="num">${i+1}</span><button class="nav p" type="button" aria-label="รูปก่อนหน้า">‹</button><button class="nav n" type="button" aria-label="รูปถัดไป">›</button><span class="cnt">1/${pics(v).length}</span><span class="src">รูปจากเพจ</span></div>
   <div class="thumbs">${pics(v).map((p,j)=>`<button type="button" data-j="${j}" aria-label="ไปที่รูป ${j+1}"><img src="${p.t}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>
   <div class="body">
-   <div><h3>${esc(v.name)}</h3><div class="mute">${esc(v.area)} · ${GM[v.id].r?`Google ★ ${GM[v.id].r} (${GM[v.id].n} รีวิว) · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(GM[v.id].q)}">อ่านรีวิว</a>`:"ยังไม่มีรีวิวบน Google Maps"}</div></div>
-   <div class="facts"><div><b>${v.bed}</b>ห้องนอน</div><div><b>${v.bath}</b>ห้องน้ำ</div><div><b>${v.cap}${v.capBy?"–"+Math.max(...Object.values(v.capBy)):""}</b>คน (ราคาเหมา)</div></div>
+   <div><h3>${esc(v.name)}</h3><div class="mute">${v.area?esc(v.area)+" · ":""}${GM[v.id].r?`Google ★ ${GM[v.id].r} (${GM[v.id].n} รีวิว) · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(GM[v.id].q)}">อ่านรีวิว</a>`:"ยังไม่มีรีวิวบน Google Maps"}</div></div>
+   <div class="facts"><div><b>${v.bed}</b>ห้องนอน</div><div><b>${v.bath}</b>ห้องน้ำ</div><div><b>${v.cap??"?"}${v.capBy?"–"+Math.max(...Object.values(v.capBy)):""}</b>คน (ราคาเหมา)</div></div>
    <div class="price" data-p></div>
    <div class="am">${v.am.map(a=>`<span>${esc(a)}</span>`).join("")}</div>
    <details><summary>รายละเอียดห้อง / ของฟรี / กฎบ้าน</summary><ul>
@@ -304,12 +331,11 @@ function cardHTML(v,i){
    <div class="contact"><span>โทร <b>${esc(v.tel)}</b>${v.lineId?` · LINE ID <b>${esc(v.lineId)}</b>`:""}</span>
     <span><a href="${v.fb}">${v.fbLbl||"เพจ Facebook"}</a>${v.line?` · <a href="${v.line}">LINE</a>`:""}${v.map?` · <a href="${v.map}">แผนที่</a>`:""}</span>
     <span class="note">ราคาจากโพสต์ ${esc(v.post)}${v.old?" (โพสต์เก่า ควรเช็คราคาอีกครั้ง)":""}</span></div>
+   ${v.custom?`<div class="note">เพิ่มโดย ${esc(v.by||"เพื่อน")}${me&&v.by&&same(v.by,me)?` · <button type="button" class="rm" data-rm="${esc(v.id)}">ลบที่นี่ออก</button>`:""}</div>`:""}
    <button class="vbtn" type="button" data-vote="${v.id}" disabled>โหวตที่นี่</button>
   </div></article>`;
 }
-$("#cards").innerHTML=V.map(cardHTML).join("");
-
-document.querySelectorAll(".card").forEach(card=>{
+function bindCard(card){
   const g=card.querySelector(".gal"),s=g.querySelector(".strip"),c=g.querySelector(".cnt"),src=g.querySelector(".src"),th=card.querySelector(".thumbs");
   const idx=()=>Math.round(s.scrollLeft/s.clientWidth);
   const to=i=>{const n=s.children.length;i=Math.max(0,Math.min(n-1,i));s.scrollTo({left:i*s.clientWidth,behavior:"smooth"});};
@@ -321,37 +347,37 @@ document.querySelectorAll(".card").forEach(card=>{
   th.addEventListener("click",e=>{const b=e.target.closest("button");if(b)to([...th.children].indexOf(b));});
   [...s.children].forEach((im,k)=>im.addEventListener("error",()=>{const tb=th.children[[...s.children].indexOf(im)];im.remove();if(tb)tb.remove();sync();}));
   sync();
-});
+}
+function renderCards(){$("#cards").innerHTML=V.map(cardHTML).join("");document.querySelectorAll(".card").forEach(bindCard);}
 
 function renderPrices(){
-  const r=V.map(calc),best=Math.min(...r.map(x=>x.warn?Infinity:x.tot));
+  const r=V.map(calc),best=Math.min(...r.map(x=>x.warn||x.tot==null?Infinity:x.tot));
   V.forEach((v,i)=>{const x=r[i],el=document.querySelector(`#c-${v.id} [data-p]`);
     el.className="price"+(x.tot===best&&!x.warn?" best":"");
+    if(x.tot==null){el.innerHTML=`<span class="tot">ยังไม่รู้ราคา</span><span class="det">${x.n} คืน: ${x.parts.join(" + ")} · ดูราคาที่ลิงก์ หรือให้คนแปะใส่ราคาเพิ่ม</span>`;return;}
     el.innerHTML=`<span class="tot">฿${fmt(x.tot)}</span><span class="pp">≈ ฿${fmt(x.pp)} / คน</span>${x.tot===best&&!x.warn?'<span class="tag">ถูกสุดสำหรับกลุ่มนี้</span>':""}
-     <span class="det">${x.n} คืน: ${x.parts.join(" + ")}${x.over?` + คนเกิน ${x.over} คน ฿${fmt(x.ex)}`:""} · หาร ${x.ppl} คน</span>${x.warn?`<span class="warn">${x.warn}</span>`:""}`;});
+     <span class="det">${x.n} คืน: ${x.parts.join(" + ")}${x.over?(x.ex?` + คนเกิน ${x.over} คน ฿${fmt(x.ex)}`:` + คนเกิน ${x.over} คน (ไม่รู้ค่าเสริม)`):""} · หาร ${x.ppl} คน</span>${x.warn?`<span class="warn">${x.warn}</span>`:""}`;});
 }
 ["#day","#nights","#hol","#ppl"].forEach(s=>$(s).addEventListener("input",renderPrices));
 const setP=d=>{const e=$("#ppl");e.value=Math.max(1,Math.min(30,(+e.value||0)+d));renderPrices();};
 $("#minus").onclick=()=>setP(-1);$("#plus").onclick=()=>setP(1);
-renderPrices();
 
 function renderTable(){
   const yn=b=>b===true?'<span class="yes">มี</span>':b===false?'<span class="no">ไม่ได้ระบุ</span>':'<span class="no">ไม่ได้ระบุ</span>';
-  const pr=k=>{const m=Math.min(...V.map(v=>v.p[k]));return V.map(v=>`<td class="${v.p[k]===m?"min":""}">${fmt(v.p[k])}</td>`).join("");};
-  const R=(h,cells)=>`<tr><th>${h}</th>${cells}</tr>`,T=f=>V.map(v=>`<td>${f(v)}</td>`).join(""),G=t=>`<tr class="grp"><th colspan="7">${t}</th></tr>`;
+  const pr=k=>{const m=Math.min(...V.map(v=>v.p[k]??Infinity));return V.map(v=>v.p[k]==null?"<td>–</td>":`<td class="${v.p[k]===m?"min":""}">${fmt(v.p[k])}</td>`).join("");};
+  const R=(h,cells)=>`<tr><th>${h}</th>${cells}</tr>`,T=f=>V.map(v=>`<td>${f(v)}</td>`).join(""),G=t=>`<tr class="grp"><th colspan="${V.length+1}">${t}</th></tr>`;
   $("#tbl").innerHTML=`<thead><tr><th></th>${V.map((v,i)=>`<th>${i+1}. ${esc(v.name)}</th>`).join("")}</tr></thead><tbody>
-   ${G("ตัวบ้าน")}${R("ห้องนอน / ห้องน้ำ",T(v=>v.bed+" / "+v.bath))}${R("ราคาเหมาสำหรับ",T(v=>v.capBy?v.cap+" คน (ศ–อา "+Math.max(...Object.values(v.capBy))+" คน)":v.cap+" คน"))}${R("คนเกิน",T(v=>"คนละ "+v.extra+(v.maxExtra?` (สูงสุด +${v.maxExtra})`:"")))}
+   ${G("ตัวบ้าน")}${R("ห้องนอน / ห้องน้ำ",T(v=>v.bed+" / "+v.bath))}${R("ราคาเหมาสำหรับ",T(v=>v.cap==null?"–":v.capBy?v.cap+" คน (ศ–อา "+Math.max(...Object.values(v.capBy))+" คน)":v.cap+" คน"))}${R("คนเกิน",T(v=>!v.extra?"–":"คนละ "+v.extra+(v.maxExtra?` (สูงสุด +${v.maxExtra})`:"")))}
    ${G("ราคาต่อคืน (บาท)")}${R("วันธรรมดา (อา/จ–พฤ)*",pr("wk"))}${R("อาทิตย์",pr("sun"))}${R("ศุกร์",pr("fri"))}${R("เสาร์",pr("sat"))}${R("หยุดยาว / นักขัตฤกษ์",pr("hol"))}${R("ปีใหม่ / สงกรานต์",pr("ny"))}
    ${G("สิ่งอำนวยความสะดวก")}${R("สระ",T(v=>esc(v.pool)))}${R("สไลเดอร์",T(v=>v.slide?esc(v.slide):'<span class="no">ไม่มี</span>'))}${R("คาราโอเกะ",T(v=>yn(v.karaoke)))}${R("โต๊ะพูล",T(v=>yn(v.pooltable)))}${R("Wi-Fi",T(v=>yn(v.wifi)))}${R("ทีวี",T(v=>esc(v.tv)))}${R("ของฟรี",T(v=>esc(v.free)))}
    ${G("การจอง")}${R("มัดจำ / ประกัน",T(v=>esc(v.deposit)))}${R("รีวิว Google Maps",T(v=>GM[v.id].r?"★ "+GM[v.id].r+" ("+GM[v.id].n+" รีวิว)":"ไม่พบ"))}${R("รีวิวในเพจ",T(v=>esc(v.rating)))}${R("โทร",T(v=>esc(v.tel)))}${R("ราคาจากโพสต์",T(v=>esc(v.post)+(v.old?" (เก่า)":"")))}</tbody>`;
 }
-renderTable();
 
 const VOTE_URL="https://script.google.com/macros/s/AKfycbxu3dHyn5AQvvYnBWNS3G39RefHx3fiTIE7Ihy2J9NCnsPLe5aT1Lqj2H-OnjIgT0PU/exec";
 let votes={},me="";
 try{me=localStorage.getItem("pv_name")||"";}catch(e){}
 const nameEl=$("#myname");nameEl.value=me;
-nameEl.addEventListener("input",()=>{me=nameEl.value.trim().slice(0,40);try{localStorage.setItem("pv_name",me);}catch(e){}renderVotes();});
+nameEl.addEventListener("input",()=>{me=nameEl.value.trim().slice(0,40);try{localStorage.setItem("pv_name",me);}catch(e){}renderVotes();clearTimeout(window._nt);window._nt=setTimeout(()=>{if(V.some(v=>v.custom)){const y=scrollY;renderCards();renderPrices();renderVotes();scrollTo(0,y);}},600);});
 const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
 const rows={};
 function buildRows(){const res=$("#res");res.textContent="";
@@ -360,24 +386,26 @@ function buildRows(){const res=$("#res");res.textContent="";
     const bar=document.createElement("div");bar.className="bar";const f=document.createElement("i");bar.append(f);
     const b=document.createElement("b");b.textContent="0";const who=document.createElement("div");who.className="who";
     row.append(a,bar,b,who);res.append(row);rows[v.id]={row,f,b,who};});}
-buildRows();
 function renderVotes(){
   const cnt={};V.forEach(v=>cnt[v.id]=[]);
   Object.entries(votes).forEach(([u,x])=>{if(cnt[x])cnt[x].push(u);});
   const total=Object.keys(votes).length,max=Math.max(0,...V.map(v=>cnt[v.id].length));
   $("#voteSub").textContent=total?`โหวตแล้ว ${total} คน`:"ยังไม่มีใครโหวต เป็นคนแรกเลย";
-  V.forEach(v=>{const n=cnt[v.id].length,r=rows[v.id];
+  V.forEach(v=>{const n=cnt[v.id].length,r=rows[v.id];if(!r)return;
     r.row.classList.toggle("lead",!!n&&n===max);r.f.style.width=(total?n/total*100:0)+"%";r.b.textContent=n;r.who.textContent=cnt[v.id].join(", ");});
   const mk=Object.keys(votes).find(k=>me&&same(k,me));const myVote=mk?votes[mk]:null;
   document.querySelectorAll("[data-vote]").forEach(b=>{const on=b.dataset.vote===myVote;b.classList.toggle("on",on);b.textContent=on?"✓ คุณโหวตที่นี่ (กดอีกครั้งเพื่อยกเลิก)":"โหวตที่นี่";b.disabled=!VOTE_URL;
-    document.getElementById("c-"+b.dataset.vote).classList.toggle("mine",on);});
+    const cc=document.getElementById("c-"+b.dataset.vote);if(cc)cc.classList.toggle("mine",on);});
 }
-renderVotes();
-let loading=false,lastOk=0,busy=false;
+function renderAll(){renderCards();renderPrices();renderTable();buildRows();renderVotes();}
+renderAll();
+let loading=false,lastOk=0,busy=false,vsig="";
+function applyVillas(list){if(!Array.isArray(list))return false;const sig=JSON.stringify(list.map(x=>x.id));if(sig===vsig)return false;vsig=sig;
+  const y=scrollY;V=[...BASE,...list.map(norm)];renderAll();scrollTo(0,y);return true;}
 async function load(){
   if(!VOTE_URL){$("#voteSub").textContent="ระบบโหวตยังไม่เปิด";return;}
   if(loading||busy)return;loading=true;
-  try{const r=await fetch(VOTE_URL+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(!busy){votes=j.votes||{};renderVotes();}lastOk=Date.now();tick();}
+  try{const r=await fetch(VOTE_URL+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(!busy){applyVillas(j.villas);votes=j.votes||{};renderVotes();}lastOk=Date.now();tick();}
   catch(e){$("#live").textContent="เชื่อมต่อไม่ได้ กำลังลองใหม่…";}
   loading=false;
 }
@@ -390,10 +418,22 @@ document.addEventListener("click",async e=>{
   if(!me){$("#vstatus").textContent="พิมพ์ชื่อของคุณก่อน แล้วค่อยกดโหวต";nameEl.focus();nameEl.scrollIntoView({block:"center"});return;}
   busy=true;const id=b.dataset.vote,mk=Object.keys(votes).find(k=>same(k,me)),cancel=mk&&votes[mk]===id;
   const old={...votes};if(mk)delete votes[mk];if(!cancel)votes[me]=id;renderVotes();$("#vstatus").textContent="กำลังบันทึก…";
-  try{const r=await fetch(VOTE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:me,villa:cancel?"":id})});const j=await r.json();if(j.votes)votes=j.votes;renderVotes();$("#vstatus").textContent=cancel?"ยกเลิกโหวตแล้ว":"บันทึกโหวตแล้ว";lastOk=Date.now();tick();}
+  try{const r=await fetch(VOTE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:me,villa:cancel?"":id})});const j=await r.json();applyVillas(j.villas);if(j.votes)votes=j.votes;renderVotes();$("#vstatus").textContent=cancel?"ยกเลิกโหวตแล้ว":"บันทึกโหวตแล้ว";lastOk=Date.now();tick();}
   catch(err){votes=old;renderVotes();$("#vstatus").textContent="โหวตไม่สำเร็จ ลองใหม่อีกครั้ง";}
   busy=false;
 });
+const post=b=>fetch(VOTE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(r=>r.json());
+$("#addf").addEventListener("submit",async e=>{e.preventDefault();const st=$("#astatus"),btn=$("#addf .abtn");
+  if(!me){st.textContent="พิมพ์ชื่อของคุณในช่อง \"ชื่อของคุณ\" ด้านบนก่อน";nameEl.focus();nameEl.scrollIntoView({block:"center"});return;}
+  const g=id=>$(id).value.trim();btn.disabled=true;st.textContent="กำลังดึงข้อมูลจากลิงก์… อาจใช้เวลา 10–20 วินาที";
+  try{const j=await post({action:"add",by:me,url:g("#a_url"),name:g("#a_name"),cap:g("#a_cap"),wk:g("#a_wk"),fri:g("#a_fri"),sat:g("#a_sat")});
+    applyVillas(j.villas);if(j.votes){votes=j.votes;renderVotes();}
+    if(j.added&&!j.error){st.textContent="เพิ่มแล้ว! เลื่อนไปดูการ์ดใหม่ได้เลย";$("#addf").reset();const c=document.getElementById("c-"+j.added);if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}
+    else st.textContent=j.error||"เพิ่มไม่สำเร็จ ลองใหม่อีกครั้ง";
+  }catch(err){st.textContent="เพิ่มไม่สำเร็จ ลองใหม่อีกครั้ง";}
+  btn.disabled=false;});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-rm]");if(!b||!me)return;b.disabled=true;b.textContent="กำลังลบ…";
+  try{const j=await post({action:"remove",id:b.dataset.rm,by:me});applyVillas(j.villas);if(j.votes){votes=j.votes;renderVotes();}}catch(err){b.disabled=false;b.textContent="ลบไม่สำเร็จ";}});
 }
 
 {
